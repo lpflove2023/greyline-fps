@@ -154,7 +154,7 @@ class Player {
   }
 
   look(dx, dy) {
-    this.yaw -= dx * 0.0021;
+    this.yaw += dx * 0.0021;
     this.pitch = clamp(this.pitch - dy * 0.0021, -1.45, 1.45);
   }
 
@@ -176,8 +176,8 @@ class Player {
     mx /= mlen; mz /= mlen;
 
     const sin = Math.sin(this.yaw), cos = Math.cos(this.yaw);
-    // forward = (-sin, -cos) in xz for yaw convention used here
-    let wx = (mx * cos - mz * sin), wz = (-mx * sin - mz * cos);
+    // world move = forward*(-sin,-cos) + right*(cos,-sin), scaled by input (W is mz=-1)
+    let wx = (mx * cos + mz * sin), wz = (-mx * sin + mz * cos);
     const wl = Math.hypot(wx, wz) || 1; wx /= wl; wz /= wl;
 
     let target = 0;

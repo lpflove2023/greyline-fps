@@ -11,9 +11,9 @@ cd greyline-fps
 python3 -m http.server 8000
 ```
 
-然后打开 <http://localhost:8000>。
+打开 <http://localhost:8000> 即可游玩：点击画面部署（锁定鼠标），WASD 移动、左键开火、R 换弹、1/2 切枪、F 战术灯。敌人按波次刷新，清场后补给弹药。
 
-> ⚠️ 当前仓库还没有入口 HTML（`index.html`），`src/` 模块图没有引导代码，游戏暂时无法直接运行。需要新建入口页，且必须保留下面的 importmap。
+> 入口是 `index.html`，其中包含必须保留的 importmap（见下）。
 
 ## Importmap 约定
 
@@ -31,6 +31,7 @@ python3 -m http.server 8000
 
 ```
 greyline-fps/
+├── index.html        # 入口：加载界面、HUD、玩家控制器、波次刷怪、主循环
 ├── src/                # 游戏代码（ES Modules，直接加载，无打包）
 │   ├── world.js        #   场景/房间/碰撞体/灯光（导出 ROOM 边界、PLAYER_START）
 │   ├── weapons.js      #   武器逻辑

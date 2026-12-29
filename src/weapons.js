@@ -92,7 +92,9 @@ export class WeaponSystem {
     this.lastState = { speed: 0, sprinting: false, crouched: false, lowHealth: 0 };
     this.lightOn = false; if (this.flashlight) this.flashlight.intensity = 0;
     this._resetMags();
-    this._applyPose(0.016, 0);
+    // Pose the rig once so the weapon is correctly placed before the first update().
+    // (Pose composition lives inline in update(); call it with an idle state.)
+    this.update(0.016, 0, { speed: 0, sprinting: false, crouched: false, lowHealth: 0 });
   }
 
   _resetMags() {
